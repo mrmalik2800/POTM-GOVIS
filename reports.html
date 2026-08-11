@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Reports</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2><img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS</h2>
+
+<ul>
+
+<li data-role="admin"><a href="dashboard.html">Dashboard</a></li>
+
+<li data-hide-roles="Booth Officer"><a href="family.html">Family Search</a></li>
+
+<li data-hide-roles="Field Worker"><a href="booth.html">Booth Analysis</a></li>
+
+<li data-hide-roles="Field Worker"><a href="village.html">Assembly Analysis</a></li>
+<li data-hide-roles="Field Worker"><a href="party.html">Party Support</a></li>
+
+<li data-role="admin"><a class="active" href="reports.html">Reports</a></li>
+
+<li data-role="admin"><a href="ai.html">AI Prediction</a></li>
+
+<li data-role="admin"><a href="results.html">2022 Results</a></li>
+<li data-role="admin"><a href="report.html">Strategic Report</a></li>
+<li data-role="admin"><a href="settings.html">Settings</a></li>
+
+<li><a onclick="logout()"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+
+<h1>📑 Reports</h1>
+
+</div>
+
+<div class="family-card">
+
+<div class="family-title">
+
+Filters
+
+</div>
+
+<div style="display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;">
+
+<select id="reportType">
+
+<option value="ALL">Complete Report</option>
+
+<option value="With Us">With Us</option>
+
+<option value="Not With Us">Not With Us</option>
+
+<option value="Neutral">Neutral</option>
+
+<option value="FLAG">Flagged</option>
+
+<option value="FOLLOW">Follow Up</option>
+
+</select>
+
+<input
+type="text"
+id="searchName"
+placeholder="Search Name">
+
+<input
+type="text"
+id="searchHouse"
+placeholder="House No">
+
+<button
+class="btn btn-blue"
+onclick="generateReport()">
+
+Generate Report
+
+</button>
+
+<button
+class="btn btn-green"
+onclick="exportCSV()">
+
+Export CSV
+
+</button>
+
+<button
+class="btn btn-blue"
+onclick="window.open('/api/export','_blank')">
+
+Export Excel (Full Data)
+
+</button>
+
+</div>
+
+</div>
+
+<div class="card-grid">
+
+<div class="card blue">
+
+<h3>Total Records</h3>
+
+<h1 id="totalRecords">0</h1>
+
+<span class="card-assembly">(Sanquelim Assembly)</span>
+
+</div>
+
+<div class="card green">
+
+<h3>With Us</h3>
+
+<h1 id="withCount">0</h1>
+
+</div>
+
+<div class="card yellow">
+
+<h3>Neutral</h3>
+
+<h1 id="neutralCount">0</h1>
+
+</div>
+
+<div class="card red">
+
+<h3>Not With Us</h3>
+
+<h1 id="withoutCount">0</h1>
+
+</div>
+
+</div>
+
+<div class="family-card">
+
+<div class="family-title">
+
+Report
+
+</div>
+
+<div style="overflow:auto;">
+
+<table id="reportTable">
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+
+<th>House</th>
+
+<th>Village</th>
+
+<th>Booth</th>
+
+<th>Gender</th>
+
+<th>Age</th>
+
+<th>Support</th>
+
+<th>Flag</th>
+
+<th>Follow Up</th>
+
+<th>Remarks</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+</div>
+
+<br>
+
+<button
+
+class="btn btn-blue"
+
+onclick="window.print()">
+
+🖨 Print Report
+
+</button>
+
+</div>
+
+</div>
+
+<script src="common.js"></script>
+<script src="reports.js"></script>
+
+</body>
+
+</html>

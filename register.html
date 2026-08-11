@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOVIS Registration</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="login-body">
+
+<div class="background">
+  <div class="circle one"></div>
+  <div class="circle two"></div>
+  <div class="circle three"></div>
+</div>
+
+<div class="login-container">
+  <div class="login-card" style="width:480px;">
+
+    <div class="logo">
+      <h1><img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS</h1>
+      <p>Register to Use the App</p>
+    </div>
+
+    <!-- STEP 1: mobile number -->
+    <div id="step1">
+      <div class="input-group">
+        <i class="fa fa-mobile-screen"></i>
+        <input type="tel" id="regMobile" placeholder="Mobile No *" maxlength="10">
+      </div>
+      <button class="login-btn" onclick="sendOtp()">SEND OTP</button>
+    </div>
+
+    <!-- STEP 2: otp -->
+    <div id="step2" style="display:none;">
+      <p style="text-align:center;margin:0 0 15px;">
+        Enter the 6-digit code sent to <span id="otpMobileDisplay"></span>
+      </p>
+      <div class="input-group">
+        <i class="fa fa-key"></i>
+        <input type="text" id="regOtp" placeholder="Enter OTP" maxlength="6">
+      </div>
+      <button class="login-btn" onclick="verifyOtp()">VERIFY OTP</button>
+      <p style="text-align:center;margin-top:10px;">
+        <a href="#" onclick="sendOtp(); return false;">Resend OTP</a> &nbsp;|&nbsp;
+        <a href="#" onclick="backToStep1(); return false;">Change number</a>
+      </p>
+    </div>
+
+    <!-- STEP 3: details + password -->
+    <div id="step3" style="display:none;">
+      <div class="input-group">
+        <i class="fa fa-user"></i>
+        <input type="text" id="regName" placeholder="Name">
+      </div>
+
+      <div class="input-group">
+        <i class="fa fa-user-tag"></i>
+        <select id="regRole" style="width:100%;padding:15px 45px;border:none;outline:none;border-radius:12px;font-size:16px;">
+          <option value="Field Worker">Field Worker</option>
+          <option value="Booth Officer">Booth Officer</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <i class="fa fa-id-card"></i>
+        <input type="text" id="regEpic" placeholder="EPIC No *">
+      </div>
+
+      <div class="input-group">
+        <i class="fa fa-venus-mars"></i>
+        <select id="regGender" style="width:100%;padding:15px 45px;border:none;outline:none;border-radius:12px;font-size:16px;">
+          <option value="">Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <i class="fa fa-cake-candles"></i>
+        <input type="number" id="regAge" placeholder="Age" min="18">
+      </div>
+
+      <div class="input-group">
+        <i class="fa fa-landmark"></i>
+        <input type="text" id="regAssembly" placeholder="Assembly">
+      </div>
+
+      <div class="input-group">
+        <i class="fa fa-signs-post"></i>
+        <input type="text" id="regBooth" placeholder="Booth No *">
+      </div>
+
+      <div class="input-group">
+        <i class="fa fa-lock"></i>
+        <input type="password" id="regPassword" placeholder="Choose a Password *">
+      </div>
+
+      <div class="input-group">
+        <i class="fa fa-lock"></i>
+        <input type="password" id="regPasswordConfirm" placeholder="Confirm Password *">
+      </div>
+
+      <button class="login-btn" onclick="registerUser()">REGISTER</button>
+
+      <div class="footer">
+        * Mandatory — EPIC No, Booth No &amp; Password. Login afterwards uses your
+        Mobile No as the username, with the Role you picked above.
+      </div>
+    </div>
+
+    <p id="regMsg" style="text-align:center;margin-top:15px;color:#ffcccc;"></p>
+
+    <div class="options">
+      <a href="login.html">&larr; Back to Login</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="register.js"></script>
+</body>
+</html>

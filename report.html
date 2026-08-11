@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Strategic Report</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+  .tag-pill{display:inline-block;background:#c00000;color:#fff;font-weight:bold;font-size:12px;
+            padding:6px 12px;border-radius:20px;margin:3px;}
+  .report-section{margin-bottom:20px;}
+  .report-section h2{margin-bottom:10px;}
+  .threat-block{border-left:4px solid #c00000;background:#fff5f5;padding:12px 15px;margin-bottom:12px;border-radius:6px;}
+  .enabler-block{border-left:4px solid #1a7a2e;background:#f3fbf4;padding:12px 15px;margin-bottom:12px;border-radius:6px;}
+  .level-tag{display:block;font-size:12px;font-weight:bold;color:#555;margin:4px 0;}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h2><img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS</h2>
+<ul>
+<li data-role="admin"><a href="dashboard.html">Dashboard</a></li>
+<li data-hide-roles="Booth Officer"><a href="family.html">Family Search</a></li>
+<li data-hide-roles="Field Worker"><a href="booth.html">Booth Analysis</a></li>
+<li data-hide-roles="Field Worker"><a href="village.html">Assembly Analysis</a></li>
+<li data-hide-roles="Field Worker"><a href="party.html">Party Support</a></li>
+<li data-role="admin"><a href="reports.html">Reports</a></li>
+<li data-role="admin"><a href="ai.html">AI Prediction</a></li>
+<li data-role="admin"><a href="results.html">2022 Results</a></li>
+<li data-role="admin"><a class="active" href="report.html">Strategic Report</a></li>
+<li data-role="admin"><a href="settings.html">Settings</a></li>
+<li><a onclick="logout()"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+</ul>
+</div>
+
+<div class="main">
+
+<div class="header">
+<h1 id="reportTitle">🗳 Strategic Report</h1>
+<p id="reportSubtitle"></p>
+</div>
+
+<div class="family-card">
+  <div id="reportTags"></div>
+  <p style="margin-top:10px;font-size:13px;color:#888;" id="reportClassification"></p>
+</div>
+
+<div class="card-grid">
+  <div class="card blue"><h3>Overall Score</h3><h1 id="mlaScore">-</h1></div>
+  <div class="card green"><h3>Grade</h3><h1 id="mlaGrade">-</h1></div>
+</div>
+
+<div class="family-card">
+  <div class="family-title" id="mlaName">MLA</div>
+  <p id="mlaVerdict" style="font-weight:bold;"></p>
+</div>
+
+<div class="family-card report-section">
+  <div class="family-title">Performance Scorecard</div>
+  <div style="overflow:auto;">
+  <table id="scorecardTable">
+    <thead><tr><th>Indicator</th><th>Score</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</div>
+
+<div class="family-card report-section">
+  <div class="family-title">Survey Approval Breakdown</div>
+  <div style="overflow:auto;">
+  <table id="approvalTable">
+    <thead><tr><th>Category</th><th>Percentage</th><th>Description</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</div>
+
+<div class="family-card report-section">
+  <div class="family-title">Top 5 Local Voter Issues</div>
+  <div style="overflow:auto;">
+  <table id="issuesTable">
+    <thead><tr><th>#</th><th>Issue</th><th>Ground Reality</th><th>Recommended Solution</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</div>
+
+<div class="family-card report-section">
+  <div class="family-title">⚠ Threat Radar</div>
+  <div id="threatList"></div>
+</div>
+
+<div class="family-card report-section">
+  <div class="family-title">✅ Power Enablers</div>
+  <div id="enablerList"></div>
+</div>
+
+<div class="family-card report-section">
+  <div class="family-title">Booth Intelligence - Margin Watch Zones</div>
+  <div style="overflow:auto;">
+  <table id="boothIntelTable">
+    <thead><tr><th>Zone</th><th>Key Figures</th><th>Action</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</div>
+
+<div class="family-card report-section">
+  <div class="family-title">Consultant's Strategic Verdict</div>
+  <p id="verdictSummary" style="margin-bottom:15px;"></p>
+  <ol id="verdictPriorities"></ol>
+  <p id="verdictClosing" style="font-weight:bold;font-style:italic;margin-top:15px;"></p>
+</div>
+
+</div>
+
+<script src="common.js"></script>
+<script src="report.js"></script>
+</body>
+</html>

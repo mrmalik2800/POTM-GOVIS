@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>2022 Election Results</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+<h2><img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS</h2>
+<ul>
+<li data-role="admin"><a href="dashboard.html">Dashboard</a></li>
+<li data-hide-roles="Booth Officer"><a href="family.html">Family Search</a></li>
+<li data-hide-roles="Field Worker"><a href="booth.html">Booth Analysis</a></li>
+<li data-hide-roles="Field Worker"><a href="village.html">Assembly Analysis</a></li>
+<li data-hide-roles="Field Worker"><a href="party.html">Party Support</a></li>
+<li data-role="admin"><a href="reports.html">Reports</a></li>
+<li data-role="admin"><a href="ai.html">AI Prediction</a></li>
+<li data-role="admin"><a class="active" href="results.html">2022 Results</a></li>
+<li data-role="admin"><a href="report.html">Strategic Report</a></li>
+<li data-role="admin"><a href="settings.html">Settings</a></li>
+<li><a onclick="logout()"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+</ul>
+</div>
+
+<div class="main">
+
+<div class="header">
+<h1>🗳 2022 Assembly Election Results</h1>
+<p>Sanquelim - Booth-wise result reference data (read-only)</p>
+</div>
+
+<div class="card-grid">
+<div class="card blue"><h3>Total Booths</h3><h1 id="kpiTotal">0</h1></div>
+<div class="card green"><h3>Total Booths Won by Pramod Sawant</h3><h1 id="kpiWon">0</h1></div>
+<div class="card red"><h3>Total Booths Lost by Pramod Sawant</h3><h1 id="kpiLost">0</h1></div>
+<div class="card yellow"><h3>Win %</h3><h1 id="kpiWinPct">0%</h1></div>
+</div>
+
+<div class="family-card">
+<div class="family-title">Overall Vote Totals</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;">
+  <div><b>Total Votes - Dr. Pramod Sawant (BJP):</b> <span id="votesSawant">-</span></div>
+  <div><b>Total Votes - Dharmesh Saglani (INC):</b> <span id="votesSaglani">-</span></div>
+  <div><b>Overall Result:</b> <span id="overallResult">-</span></div>
+</div>
+</div>
+
+<div class="family-card">
+<div class="family-title">⚠ Lost Booths - Priority Focus (Sensitive Categories)</div>
+<div style="overflow:auto;">
+<table id="lostTable">
+<thead>
+<tr>
+  <th>Sr No</th><th>Village</th><th>Sawant Votes</th><th>Opponent (INC)</th><th>Margin</th><th>Sensitivity</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+
+<div class="family-card">
+<div class="family-title">All Booths - Full Result Detail</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:15px;">
+  <select id="filterResult">
+    <option value="ALL">All Results</option>
+    <option value="WON">Won Only</option>
+    <option value="LOST">Lost Only</option>
+  </select>
+  <input type="text" id="searchVillage" placeholder="Search Village">
+</div>
+<div style="overflow:auto;">
+<table id="boothTable">
+<thead>
+<tr>
+  <th>Sr No</th><th>Village</th><th>Booth No.</th><th>Result</th><th>Margin</th>
+  <th>Lost To</th><th>Sensitivity</th><th>Sawant Votes</th><th>Total Valid Votes</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+
+</div>
+
+<script src="common.js"></script>
+<script src="results.js"></script>
+</body>
+</html>

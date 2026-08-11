@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Party Support</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+  <h2><img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS</h2>
+  <ul>
+    <li data-role="admin"><a href="dashboard.html"><i class="fa fa-chart-line"></i> Dashboard</a></li>
+    <li data-hide-roles="Booth Officer"><a href="family.html"><i class="fa fa-house-user"></i> Family Search</a></li>
+    <li data-hide-roles="Field Worker"><a href="booth.html"><i class="fa fa-landmark"></i> Booth Analysis</a></li>
+    <li data-hide-roles="Field Worker"><a href="village.html"><i class="fa fa-map-location-dot"></i> Assembly Analysis</a></li>
+    <li data-hide-roles="Field Worker"><a class="active" href="party.html"><i class="fa fa-flag"></i> Party Support</a></li>
+    <li data-role="admin"><a href="reports.html"><i class="fa fa-file-lines"></i> Reports</a></li>
+    <li data-role="admin"><a href="ai.html"><i class="fa fa-robot"></i> AI Prediction</a></li>
+    <li data-role="admin"><a href="results.html"><i class="fa fa-square-poll-vertical"></i> 2022 Results</a></li>
+    <li data-role="admin"><a href="report.html"><i class="fa fa-file-shield"></i> Strategic Report</a></li>
+    <li data-role="admin"><a href="settings.html"><i class="fa fa-gear"></i> Settings</a></li>
+    <li><a onclick="logout()"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+  </ul>
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+
+  <div class="header">
+    <div>
+      <h1>🏛 Party-wise Voter Support</h1>
+      <p>Click a party below to see every voter recorded as supporting it (<span id="partyTotalVoters">0</span> voters total)</p>
+    </div>
+  </div>
+
+  <!-- ================= PARTY LEADERSHIP CHART ================= -->
+  <div class="family-card">
+    <div class="family-title">📈 Which Party Is Leading</div>
+    <div class="chart-box" style="height:340px;">
+      <canvas id="partyLeadChart"></canvas>
+    </div>
+  </div>
+
+  <!-- ================= PARTY CARDS ================= -->
+  <div class="family-card">
+    <div class="family-title">Select a Party</div>
+    <div class="card-grid party-picker-grid" id="partyCardGrid"></div>
+  </div>
+
+  <!-- ================= VOTER LIST FOR SELECTED PARTY ================= -->
+  <div class="family-card" id="partyListSection" style="display:none;">
+    <div class="family-title" id="partyListTitle">Voters</div>
+    <div class="party-list-toolbar">
+      <input id="partySearchBox" type="text" class="modal-search party-search-inline"
+             placeholder="Search by name, house no, EPIC, village..." oninput="filterPartyList()">
+      <button class="btn btn-blue" onclick="exportPartyListCSV()"><i class="fa fa-file-csv"></i> Export This List (CSV)</button>
+    </div>
+    <div id="partyListBody" class="party-list-body"></div>
+  </div>
+
+</div>
+
+<script src="common.js"></script>
+<script src="party.js"></script>
+</body>
+</html>

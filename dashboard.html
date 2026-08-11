@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+  <h2><img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS</h2>
+  <ul>
+    <li data-role="admin"><a class="active" href="dashboard.html"><i class="fa fa-chart-line"></i> Dashboard</a></li>
+    <li data-hide-roles="Booth Officer"><a href="family.html"><i class="fa fa-house-user"></i> Family Search</a></li>
+    <li data-hide-roles="Field Worker"><a href="booth.html"><i class="fa fa-landmark"></i> Booth Analysis</a></li>
+    <li data-hide-roles="Field Worker"><a href="village.html"><i class="fa fa-map-location-dot"></i> Assembly Analysis</a></li>
+    <li data-hide-roles="Field Worker"><a href="party.html"><i class="fa fa-flag"></i> Party Support</a></li>
+    <li data-role="admin"><a href="reports.html"><i class="fa fa-file-lines"></i> Reports</a></li>
+    <li data-role="admin"><a href="ai.html"><i class="fa fa-robot"></i> AI Prediction</a></li>
+    <li data-role="admin"><a href="results.html"><i class="fa fa-square-poll-vertical"></i> 2022 Results</a></li>
+    <li data-role="admin"><a href="report.html"><i class="fa fa-file-shield"></i> Strategic Report</a></li>
+    <li data-role="admin"><a href="settings.html"><i class="fa fa-gear"></i> Settings</a></li>
+    <li><a onclick="logout()"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+  </ul>
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+
+  <div class="header">
+    <div>
+      <h1>Goa Voter Intelligence Dashboard</h1>
+      <p>Election Management System</p>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-green" onclick="saveChangesPermanently()"><i class="fa fa-floppy-disk"></i> Save Changes Permanently</button>
+      <button class="btn btn-blue" onclick="downloadExcelReport()"><i class="fa fa-file-excel"></i> Export Excel</button>
+      <b id="today"></b>
+    </div>
+  </div>
+
+  <!-- ================= KPI (click any card to see the voter list) ================= -->
+  <div class="card-grid dashboard-kpi-grid">
+    <div class="card purple">
+      <h3>Constituency</h3>
+      <h1 id="assemblyName">Sanquelim</h1>
+      <span class="card-hint">Assembly Segment</span>
+    </div>
+    <div class="card blue" onclick="showKPIModal('all')">
+      <h3>Total Voters</h3>
+      <h1 id="totalVoters">0</h1>
+      <span class="card-hint">Click to view all</span>
+    </div>
+    <div class="card indigo" onclick="showKPIModal('boothsummary')">
+      <h3>🏘 Total Booths</h3>
+      <h1 id="totalBooths">0</h1>
+      <span class="card-hint">Click to view list</span>
+    </div>
+    <div class="card green" onclick="showKPIModal('withus')">
+      <h3>With Us</h3>
+      <h1 id="withUs">0</h1>
+      <span class="card-hint">Click to view list</span>
+    </div>
+    <div class="card red" onclick="showKPIModal('withoutus')">
+      <h3>Not With Us</h3>
+      <h1 id="withoutUs">0</h1>
+      <span class="card-hint">Click to view list</span>
+    </div>
+    <div class="card yellow" onclick="showKPIModal('neutral')">
+      <h3>Neutral</h3>
+      <h1 id="neutral">0</h1>
+      <span class="card-hint">Click to view list</span>
+    </div>
+    <div class="card teal" onclick="showKPIModal('siradditions')">
+      <h3>➕ SIR Additions</h3>
+      <h1 id="sirAdditions">0</h1>
+      <span class="card-hint">Click to view list</span>
+    </div>
+    <div class="card orange" onclick="showKPIModal('sirdeletions')">
+      <h3>➖ SIR Deletions</h3>
+      <h1 id="sirDeletions">0</h1>
+      <span class="card-hint">Click to view list</span>
+    </div>
+  </div>
+
+  <!-- ================= SUMMARY (also clickable) ================= -->
+  <div class="card-grid">
+    <div class="card" onclick="showKPIModal('flagged')">
+      <h3>🚩 Flagged</h3>
+      <h1 id="flagCount">0</h1>
+      <span class="card-hint">Click to view list</span>
+    </div>
+    <div class="card" onclick="showKPIModal('houses')">
+      <h3>🏠 Houses</h3>
+      <h1 id="houseCount">0</h1>
+      <span class="card-hint">Total unique houses</span>
+    </div>
+  </div>
+
+  <!-- ================= ANALYTICS CHARTS ================= -->
+  <div class="family-card">
+    <div class="family-title">📊 Election Analytics</div>
+    <div class="chart-grid">
+      <div class="chart-box"><canvas id="supportChart"></canvas></div>
+      <div class="chart-box"><canvas id="genderChart"></canvas></div>
+      <div class="chart-box"><canvas id="boothChart"></canvas></div>
+      <div class="chart-box"><canvas id="villageChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ================= FILTER / SEARCH ================= -->
+  <div class="family-card">
+    <div class="family-title">🔎 Search Voters</div>
+    <div class="filters-grid">
+      <div class="filter-item">
+        <label>Village</label>
+        <select id="village"><option>All</option></select>
+      </div>
+      <div class="filter-item">
+        <label>Booth</label>
+        <select id="booth"><option>All</option></select>
+      </div>
+      <div class="filter-item">
+        <label>House No</label>
+        <input id="house" type="text" placeholder="58">
+        <select id="houseSelectList" class="scroll-select" size="6"></select>
+      </div>
+      <div class="filter-item">
+        <label>Gender</label>
+        <select id="gender">
+          <option>All</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <label>Age (min)</label>
+        <input id="age" type="number" placeholder="18">
+      </div>
+    </div>
+    <div class="filter-actions">
+      <button class="btn btn-blue" onclick="searchHouse()"><i class="fa fa-search"></i> Search</button>
+      <button class="btn btn-green" onclick="resetSearch()">Reset</button>
+    </div>
+  </div>
+
+  <!-- ================= FAMILY RESULTS ================= -->
+  <div class="family-card">
+    <div class="family-title">Search Result</div>
+    <div id="searchTotals" class="search-totals"></div>
+    <div id="familyContainer">Search a House Number</div>
+  </div>
+
+</div>
+
+<script src="common.js"></script>
+<script src="dashboard.js"></script>
+<script>
+document.getElementById("today").innerHTML = new Date().toLocaleString();
+
+function downloadExcelReport(){
+    window.open("/api/export", "_blank");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+flask
+pandas
+openpyxl
+gunicorn
+bcrypt
+sqlalchemy
+psycopg2-binary
+pdfplumber

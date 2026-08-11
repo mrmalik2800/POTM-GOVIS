@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Admin Settings</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+<h2><img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS</h2>
+
+
+<ul>
+
+<li data-role="admin"><a href="dashboard.html">Dashboard</a></li>
+<li data-hide-roles="Booth Officer"><a href="family.html">Family Search</a></li>
+<li data-hide-roles="Field Worker"><a href="booth.html">Booth Analysis</a></li>
+<li data-hide-roles="Field Worker"><a href="village.html">Assembly Analysis</a></li>
+<li data-hide-roles="Field Worker"><a href="party.html">Party Support</a></li>
+<li data-role="admin"><a href="reports.html">Reports</a></li>
+<li data-role="admin"><a href="ai.html">AI Prediction</a></li>
+<li data-role="admin"><a href="results.html">2022 Results</a></li>
+<li data-role="admin"><a href="report.html">Strategic Report</a></li>
+<li data-role="admin"><a class="active" href="settings.html">Settings</a></li>
+
+<li><a onclick="logout()"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+</ul>
+
+</div>
+
+
+
+<div class="main">
+
+
+<div class="header">
+
+<h1>
+
+⚙️ Admin Control Panel
+
+</h1>
+
+</div>
+
+
+
+<div class="card-grid">
+
+
+<div class="card blue">
+
+<h3>
+
+Total Voters
+
+</h3>
+
+<h1 id="adminTotal">
+
+0
+
+</h1>
+
+<span class="card-assembly">(Sanquelim Assembly)</span>
+
+</div>
+
+
+
+<div class="card green">
+
+<h3>
+
+Database Status
+
+</h3>
+
+<h1>
+
+ONLINE
+
+</h1>
+
+</div>
+
+
+
+<div class="card yellow">
+
+<h3>
+
+Backup
+
+</h3>
+
+<button
+
+class="btn btn-yellow"
+
+onclick="backupData()">
+
+Backup
+
+</button>
+
+</div>
+
+
+
+<div class="card red">
+
+<h3>
+
+Restore
+
+</h3>
+
+
+<input
+
+type="file"
+
+id="restoreFile">
+
+
+<button
+
+class="btn btn-red"
+
+onclick="restoreData()">
+
+Restore
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="family-card">
+
+
+<div class="family-title">
+
+➕ Add New Voter
+
+</div>
+
+
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+">
+
+
+<input id="name"
+placeholder="Name">
+
+
+<input id="epic"
+placeholder="EPIC Number">
+
+
+<input id="house"
+placeholder="House Number">
+
+
+<input id="village"
+placeholder="Village">
+
+
+<input id="booth"
+placeholder="Booth">
+
+
+<input id="age"
+placeholder="Age">
+
+
+<select id="gender">
+
+<option>
+Male
+</option>
+
+<option>
+Female
+</option>
+
+</select>
+
+
+
+<select id="support">
+
+<option>
+With Us
+</option>
+
+<option>
+Neutral
+</option>
+
+<option>
+Not With Us
+</option>
+
+
+</select>
+
+
+</div>
+
+
+<br>
+
+
+<button
+
+class="btn btn-green"
+
+onclick="addVoter()">
+
+Add Voter
+
+</button>
+
+
+</div>
+
+<div class="family-card">
+
+<div class="family-title">
+
+📋 Registered App Users
+
+</div>
+
+<p style="color:gray;margin:-8px 0 12px;">
+New Field Worker / Booth Officer registrations start as <b>Pending</b> and cannot log in
+until you click <b>Allow</b> below. You can also <b>Reject</b> a registration, or move
+someone back to Pending later.
+</p>
+
+<div style="overflow:auto;">
+
+<table id="appUsersTable">
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+
+<th>Role</th>
+
+<th>EPIC No</th>
+
+<th>Gender</th>
+
+<th>Age</th>
+
+<th>Mobile No</th>
+
+<th>Assembly</th>
+
+<th>Booth No</th>
+
+<th>Registered On</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="family-card">
+
+<div class="family-title">
+
+📝 Activity Log — What Field Workers &amp; Booth Officers Are Changing
+
+</div>
+
+<p style="color:gray;margin:-8px 0 12px;">
+Every Flag / Follow Up / With Us / Not With Us / Neutral / Remarks change made by any
+logged-in Field Worker or Booth Officer, newest first.
+Rows are coloured by that voter's status at the time of the change - click a pill below to filter the table to just that status:
+</p>
+
+<div style="margin:-4px 0 14px;">
+<button type="button" id="activityFilterAll" class="status-pill activity-filter-pill activity-filter-active" style="background:#003366;" onclick="filterActivityLog('all')">All</button>
+<button type="button" id="activityFilterFlagged" class="status-pill activity-filter-pill" style="background:#6f42c1;" onclick="filterActivityLog('flagged')">Flagged</button>
+<button type="button" id="activityFilterWithUs" class="status-pill activity-filter-pill" style="background:#28a745;" onclick="filterActivityLog('withus')">With Us</button>
+<button type="button" id="activityFilterNotWithUs" class="status-pill activity-filter-pill" style="background:#dc3545;" onclick="filterActivityLog('notwithus')">Not With Us</button>
+</div>
+
+<div style="overflow:auto;">
+
+<table id="activityLogTable">
+
+<thead>
+
+<tr>
+
+<th>When</th>
+
+<th>User</th>
+
+<th>Role</th>
+
+<th>Voter</th>
+
+<th>EPIC No</th>
+
+<th>Field Changed</th>
+
+<th>From</th>
+
+<th>To</th>
+
+<th>Remarks</th>
+
+<th>Mobile Number</th>
+
+<th>Supporting Party</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="family-card">
+
+
+<div class="family-title">
+
+📤 Upload Voter Database
+
+</div>
+
+<input
+
+type="file"
+
+id="excelFile"
+
+accept=".csv,.xlsx">
+
+<br><br>
+
+<button
+
+class="btn btn-blue"
+
+onclick="uploadExcel()">
+
+Upload Database
+
+</button>
+
+<button
+
+class="btn btn-green"
+
+onclick="downloadExcel()">
+
+Download Updated Excel
+
+</button>
+
+</div>
+
+<button
+
+class="btn btn-blue"
+
+onclick="exportJSON()">
+
+Export JSON
+
+</button>
+
+<button
+
+class="btn btn-green"
+
+onclick="exportCSV()">
+
+Export CSV
+
+</button>
+
+
+<button
+
+class="btn btn-red"
+
+onclick="clearDatabase()">
+
+Clear Database
+
+</button>
+
+</div>
+
+</div>
+<script src="common.js"></script>
+<script src="settings.js"></script>
+
+</body>
+
+</html>

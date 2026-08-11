@@ -1,0 +1,190 @@
+{
+  "key_summary": {
+    "Total Booths": 50,
+    "Booths WON by Dr. Pramod Sawant": 28,
+    "Booths LOST by Dr. Pramod Sawant": 22,
+    "Win %": "56.0%",
+    "Loss %": "44.0%",
+    "Total Votes - Dr. Pramod Sawant": 11795,
+    "Total Votes - Dharmesh Saglani (INC)": 11414,
+    "Overall Result": "WON - But 22 Booths LOST - Need Focus on Lost Booths"
+  },
+  "lost_booths": [
+    {
+      "Sr_no": 7,
+      "Village": "Sanquelim",
+      "Parmod Sawant Votes": 254,
+      "Opponent (INC)": 482,
+      "Margin": -228,
+      "Sensitive Category": "Highly Sensitive - Big Loss (>100)"
+    },
+    {
+      "Sr_no": 5,
+      "Village": "Sanquelim",
+      "Parmod Sawant Votes": 135,
+      "Opponent (INC)": 342,
+      "Margin": -207,
+      "Sensitive Category": "Highly Sensitive - Big Loss (>100)"
+    },
+    {
+      "Sr_no": 39,
+      "Village": "Velguem",
+      "Parmod Sawant Votes": 193,
+      "Opponent (INC)": 369,
+      "Margin": -176,
+      "Sensitive Category": "Highly Sensitive - Big Loss (>100)"
+    },
+    {
+      "Sr_no": 34,
+      "Village": "Surla",
+      "Parmod Sawant Votes": 204,
+      "Opponent (INC)": 328,
+      "Margin": -124,
+      "Sensitive Category": "Highly Sensitive - Big Loss (>100)"
+    },
+    {
+      "Sr_no": 41,
+      "Village": "Pale",
+      "Parmod Sawant Votes": 102,
+      "Opponent (INC)": 217,
+      "Margin": -115,
+      "Sensitive Category": "Highly Sensitive - Big Loss (>100)"
+    },
+    {
+      "Sr_no": 9,
+      "Village": "Sanquelim",
+      "Parmod Sawant Votes": 275,
+      "Opponent (INC)": 377,
+      "Margin": -102,
+      "Sensitive Category": "Highly Sensitive - Big Loss (>100)"
+    },
+    {
+      "Sr_no": 13,
+      "Village": "Sanquelim",
+      "Parmod Sawant Votes": 246,
+      "Opponent (INC)": 347,
+      "Margin": -101,
+      "Sensitive Category": "Highly Sensitive - Big Loss (>100)"
+    },
+    {
+      "Sr_no": 27,
+      "Village": "Amona",
+      "Parmod Sawant Votes": 165,
+      "Opponent (INC)": 243,
+      "Margin": -78,
+      "Sensitive Category": "Highly Sensitive - Medium Loss (50-100)"
+    },
+    {
+      "Sr_no": 32,
+      "Village": "Surla",
+      "Parmod Sawant Votes": 147,
+      "Opponent (INC)": 216,
+      "Margin": -69,
+      "Sensitive Category": "Highly Sensitive - Medium Loss (50-100)"
+    },
+    {
+      "Sr_no": 38,
+      "Village": "Velguem",
+      "Parmod Sawant Votes": 179,
+      "Opponent (INC)": 244,
+      "Margin": -65,
+      "Sensitive Category": "Highly Sensitive - Medium Loss (50-100)"
+    },
+    {
+      "Sr_no": 40,
+      "Village": "Velguem",
+      "Parmod Sawant Votes": 209,
+      "Opponent (INC)": 259,
+      "Margin": -50,
+      "Sensitive Category": "Highly Sensitive - Medium Loss (50-100)"
+    },
+    {
+      "Sr_no": 46,
+      "Village": "Pale",
+      "Parmod Sawant Votes": 174,
+      "Opponent (INC)": 209,
+      "Margin": -35,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    },
+    {
+      "Sr_no": 2,
+      "Village": "Virdi",
+      "Parmod Sawant Votes": 289,
+      "Opponent (INC)": 318,
+      "Margin": -29,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    },
+    {
+      "Sr_no": 44,
+      "Village": "Pale",
+      "Parmod Sawant Votes": 303,
+      "Opponent (INC)": 332,
+      "Margin": -29,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    },
+    {
+      "Sr_no": 30,
+      "Village": "Amona",
+      "Parmod Sawant Votes": 282,
+      "Opponent (INC)": 310,
+      "Margin": -28,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    },
+    {
+      "Sr_no": 31,
+      "Village": "Surla",
+      "Parmod Sawant Votes": 185,
+      "Opponent (INC)": 200,
+      "Margin": -15,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    },
+    {
+      "Sr_no": 4,
+      "Village": "Sanquelim",
+      "Parmod Sawant Votes": 230,
+      "Opponent (INC)": 240,
+      "Margin": -10,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    },
+    {
+      "Sr_no": 33,
+      "Village": "Surla",
+      "Parmod Sawant Votes": 168,
+      "Opponent (INC)": 177,
+      "Margin": -9,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    },
+    {
+      "Sr_no": 50,
+      "Village": "Pale",
+      "Parmod Sawant Votes": 234,
+      "Opponent (INC)": 239,
+      "Margin": -5,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    },
+    {
+      "Sr_no": 42,
+      "Village": "Pale",
+      "Parmod Sawant Votes": 182,
+      "Opponent (INC)": 185,
+      "Margin": -3,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    },
+    {
+      "Sr_no": 26,
+      "Village": "Amona",
+      "Parmod Sawant Votes": 160,
+      "Opponent (INC)": 162,
+      "Margin": -2,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    },
+    {
+      "Sr_no": 43,
+      "Village": "Pale",
+      "Parmod Sawant Votes": 143,
+      "Opponent (INC)": 145,
+      "Margin": -2,
+      "Sensitive Category": "Highly Sensitive - Small Loss (<50)"
+    }
+  ]
+}

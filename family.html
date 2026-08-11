@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Family Search</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+<h2><img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS</h2>
+
+<ul>
+
+<li data-role="admin"><a href="dashboard.html">Dashboard</a></li>
+
+<li data-hide-roles="Booth Officer"><a class="active" href="family.html">Family Search</a></li>
+
+<li data-hide-roles="Field Worker"><a href="booth.html">Booth Analysis</a></li>
+
+<li data-hide-roles="Field Worker"><a href="village.html">Assembly Analysis</a></li>
+<li data-hide-roles="Field Worker"><a href="party.html">Party Support</a></li>
+
+<li data-role="admin"><a href="reports.html">Reports</a></li>
+
+<li data-role="admin"><a href="ai.html">AI Prediction</a></li>
+
+<li data-role="admin"><a href="results.html">2022 Results</a></li>
+<li data-role="admin"><a href="report.html">Strategic Report</a></li>
+<li data-role="admin"><a href="settings.html">Settings</a></li>
+
+<li><a onclick="logout()"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+</ul>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+<div class="header">
+
+<h1>🏠 Family Search</h1>
+<button class="btn btn-green" style="margin-left:auto;" onclick="saveChangesPermanently()"><i class="fa fa-floppy-disk"></i> Save Changes Permanently</button>
+
+</div>
+
+<div class="family-card">
+
+<h2>Search Family</h2>
+
+<br>
+
+<div style="display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;">
+
+<select id="village">
+
+<option value="">All Villages</option>
+
+</select>
+
+<select id="booth">
+
+<option value="">All Booths</option>
+
+</select>
+
+</div>
+
+<br>
+
+<div class="filter-block-grid">
+
+<div class="filter-block">
+<label>House No</label>
+<input type="text" id="houseSearch" placeholder="Type House No e.g. 58">
+<select id="houseSelect" class="scroll-select" size="6"></select>
+</div>
+
+<div class="filter-block">
+<label>Name</label>
+<input type="text" id="nameSearch" placeholder="Type Name e.g. Sasanka">
+<select id="nameSelect" class="scroll-select" size="6"></select>
+</div>
+
+<div class="filter-block">
+<label>EPIC No</label>
+<input type="text" id="epicSearch" placeholder="Type EPIC No">
+<select id="epicSelect" class="scroll-select" size="6"></select>
+</div>
+
+</div>
+
+<button
+class="btn btn-blue"
+onclick="searchFamily()">
+
+Search
+
+</button>
+
+</div>
+
+<div id="familyResults">
+
+</div>
+
+</div>
+
+<script src="common.js"></script>
+<script src="family.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Booth Analysis</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2><img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS</h2>
+
+<ul>
+
+<li data-role="admin"><a href="dashboard.html">Dashboard</a></li>
+
+<li data-hide-roles="Booth Officer"><a href="family.html">Family Search</a></li>
+
+<li data-hide-roles="Field Worker"><a class="active" href="booth.html">Booth Analysis</a></li>
+
+<li data-hide-roles="Field Worker"><a href="village.html">Assembly Analysis</a></li>
+<li data-hide-roles="Field Worker"><a href="party.html">Party Support</a></li>
+
+<li data-role="admin"><a href="reports.html">Reports</a></li>
+
+<li data-role="admin"><a href="ai.html">AI Prediction</a></li>
+
+<li data-role="admin"><a href="results.html">2022 Results</a></li>
+<li data-role="admin"><a href="report.html">Strategic Report</a></li>
+<li data-role="admin"><a href="settings.html">Settings</a></li>
+
+<li><a onclick="logout()"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+
+<h1>📍 Booth Analysis Dashboard</h1>
+<button class="btn btn-green" style="margin-left:auto;" onclick="saveChangesPermanently()"><i class="fa fa-floppy-disk"></i> Save Changes Permanently</button>
+
+</div>
+
+<div class="card-grid">
+
+<div class="card blue">
+
+<h3>Total Booths</h3>
+
+<h1 id="totalBooths">0</h1>
+
+<span class="card-assembly">(Sanquelim Assembly)</span>
+
+</div>
+
+<div class="card green">
+
+<h3>Total Families</h3>
+
+<h1 id="totalFamilies">0</h1>
+
+</div>
+
+<div class="card yellow">
+
+<h3>Flagged</h3>
+
+<h1 id="flagged">0</h1>
+
+</div>
+
+</div>
+
+<div class="family-card">
+
+<div class="family-title">
+
+Select Village / Booth
+
+</div>
+
+<div class="filter-block-grid">
+
+<div class="filter-block">
+<label>Village</label>
+<select id="villageSelect" class="scroll-select" size="6">
+<option value="">All Villages</option>
+</select>
+</div>
+
+<div class="filter-block">
+<label>Booth</label>
+<select id="boothSelect" class="scroll-select" size="6">
+<option value="">Select Booth</option>
+</select>
+</div>
+
+<div class="filter-block">
+<label>Caste</label>
+<select id="casteSelect" class="scroll-select" size="6">
+<option value="">All Castes</option>
+</select>
+</div>
+
+<div class="filter-block">
+<label>Sub-Caste</label>
+<select id="subCasteSelect" class="scroll-select" size="6">
+<option value="">All Sub-Castes</option>
+</select>
+</div>
+
+</div>
+
+</div>
+
+<div class="family-card">
+
+<div class="family-title">
+
+Booth Statistics
+
+</div>
+
+<div class="chart-box"><canvas id="boothSupportChart"></canvas></div>
+
+</div>
+
+<div class="family-card">
+
+<div class="family-title">
+
+Booth Families
+
+</div>
+
+<div id="boothFamilies"></div>
+
+</div>
+
+</div>
+
+<script src="common.js"></script>
+<script src="booth.js"></script>
+
+</body>
+
+</html>

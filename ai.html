@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI Prediction</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2><img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS</h2>
+  <ul>
+    <li data-role="admin"><a href="dashboard.html"><i class="fa fa-chart-line"></i> Dashboard</a></li>
+    <li data-hide-roles="Booth Officer"><a href="family.html"><i class="fa fa-house-user"></i> Family Search</a></li>
+    <li data-hide-roles="Field Worker"><a href="booth.html"><i class="fa fa-landmark"></i> Booth Analysis</a></li>
+    <li data-hide-roles="Field Worker"><a href="village.html"><i class="fa fa-map-location-dot"></i> Assembly Analysis</a></li>
+    <li data-hide-roles="Field Worker"><a href="party.html"><i class="fa fa-flag"></i> Party Support</a></li>
+    <li data-role="admin"><a href="reports.html"><i class="fa fa-file-lines"></i> Reports</a></li>
+    <li data-role="admin"><a class="active" href="ai.html"><i class="fa fa-robot"></i> AI Prediction</a></li>
+    <li data-role="admin"><a href="results.html"><i class="fa fa-square-poll-vertical"></i> 2022 Results</a></li>
+    <li data-role="admin"><a href="report.html"><i class="fa fa-file-shield"></i> Strategic Report</a></li>
+    <li data-role="admin"><a href="settings.html"><i class="fa fa-gear"></i> Settings</a></li>
+  <li><a onclick="logout()"><i class="fa fa-right-from-bracket"></i> Logout</a></li>
+</ul>
+</div>
+
+<div class="main">
+
+  <div class="header">
+    <h1>🤖 AI Prediction Dashboard</h1>
+  </div>
+
+  <div class="card-grid">
+    <div class="card blue">
+      <h3>Total Families</h3>
+      <h1 id="familyCount">0</h1>
+      <span class="card-assembly">(Sanquelim Assembly)</span>
+    </div>
+    <div class="card green">
+      <h3>Strong Support</h3>
+      <h1 id="strongSupport">0</h1>
+    </div>
+    <div class="card yellow">
+      <h3>Swing Voters</h3>
+      <h1 id="swing">0</h1>
+    </div>
+    <div class="card red">
+      <h3>High Risk</h3>
+      <h1 id="risk">0</h1>
+    </div>
+  </div>
+
+  <div class="family-card">
+    <div class="family-title">📊 Predict From Excel / CSV</div>
+    <p style="color:#666;margin:0 0 14px;font-size:14px;">
+      Drag &amp; drop any voter sheet (Excel/CSV with a Leaning column) or a
+      strategic report / score-card PDF here - or click to choose one - to
+      see the With Us / Not With Us / Neutral split, without changing your
+      live data.
+    </p>
+    <div id="aiDropZone" class="ai-drop-zone">
+      <i class="fa fa-file-excel"></i> <i class="fa fa-file-pdf"></i>
+      <p><b>Drag &amp; drop</b> an Excel/CSV/PDF file here, or <span class="ai-drop-browse">choose a file</span></p>
+      <input type="file" id="aiFileInput" accept=".xlsx,.xls,.csv,.pdf" style="display:none;">
+    </div>
+    <div id="aiPredictResult"></div>
+  </div>
+
+  <div class="family-card">
+    <div class="family-title">Support Breakdown</div>
+    <div class="chart-box"><canvas id="aiChart"></canvas></div>
+  </div>
+
+  <div class="family-card">
+    <div class="family-title">AI Campaign Recommendation</div>
+    <div id="recommendation">Loading...</div>
+  </div>
+
+  <div class="family-card">
+    <div class="family-title">Priority Voters (Neutral &amp; Not With Us)</div>
+    <div style="overflow:auto;">
+      <table id="priorityTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Village</th>
+            <th>House</th>
+            <th>Support</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="family-card">
+    <div class="family-title">🤖 AI Campaign Intelligence</div>
+    <div id="aiRecommendation">Loading AI Analysis...</div>
+  </div>
+
+</div>
+
+<script src="common.js"></script>
+<script src="ai.js"></script>
+<script src="ai_engine.js"></script>
+</body>
+</html>

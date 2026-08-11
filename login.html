@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>GOVIS Login</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+<link
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+<body class="login-body">
+
+
+<div class="background">
+
+<div class="circle one"></div>
+
+<div class="circle two"></div>
+
+<div class="circle three"></div>
+
+</div>
+
+
+
+<div class="login-container">
+
+
+<div class="login-card">
+
+
+<div class="logo">
+
+
+<h1>
+
+<img src="assets/logo.png" class="govis-logo" alt="GOVIS logo"> GOVIS
+
+</h1>
+
+
+<p>
+
+Goa Voter Intelligence System
+
+</p>
+
+
+</div>
+
+
+
+<div class="input-group">
+
+<i class="fa fa-user"></i>
+
+<input
+
+type="text"
+
+id="username"
+
+placeholder="Username"
+
+>
+
+
+</div>
+
+
+
+<div class="input-group">
+
+
+<i class="fa fa-lock"></i>
+
+
+<input
+
+type="password"
+
+id="password"
+
+placeholder="Password"
+
+>
+
+
+</div>
+
+
+
+<div class="input-group">
+
+
+<select id="role"
+
+style="
+width:100%;
+padding:15px;
+border-radius:12px;
+border:none;
+">
+
+
+<option>
+
+Admin
+
+</option>
+
+
+<option>
+
+Booth Officer
+
+</option>
+
+
+<option>
+
+Field Worker
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+<button
+
+class="login-btn"
+
+onclick="login()">
+
+
+LOGIN
+
+
+</button>
+
+
+
+<div class="options" style="justify-content:center;margin-top:15px;">
+
+<a href="register.html">New here? Register to use the app</a>
+
+</div>
+
+
+
+<p id="error"
+
+style="
+color:#ffcccc;
+text-align:center;
+margin-top:15px;
+">
+
+
+</p>
+
+
+
+<div class="footer">
+
+Government Election Analytics Platform
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+<script src="login.js"></script>
+
+
+</body>
+
+</html>
